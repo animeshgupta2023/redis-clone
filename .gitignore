@@ -1,0 +1,24 @@
+# Build artifacts
+build/
+cmake-build-*/
+*.o
+*.obj
+*.out
+*.exe
+src/main
+
+# Persistence data generated at runtime
+dump.rdb
+appendonlydir/
+*.aof
+
+# Python test artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
