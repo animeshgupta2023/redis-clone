@@ -81,7 +81,7 @@ int create_listen_socket(int port) {
     return -1;
   }
 
-  constexpr int kConnectionBacklog = 5;
+  constexpr int kConnectionBacklog = 5; // 512
   if (listen(server_fd, kConnectionBacklog) != 0) {
     std::cerr << "listen failed\n";
     close(server_fd);

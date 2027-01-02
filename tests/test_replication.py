@@ -58,3 +58,29 @@ class TestReplication(unittest.TestCase):
                             break
                         time.sleep(0.02)
                     self.assertEqual(rc.cmd("GET", "replicated"), "yes")
+
+    def test_replica_propagates_incr_new_key_and_lpop(self):
+        with RedisServer() as master:
+            with RedisServer(["--replicaof", f"127.0.0.1 {master.port}"]) as replica:
+                # Confirm PSYNC handshake completed so master has registered the replica
+                with replica.client() as rc:
+                    self.assertIn("role:slave", rc.cmd("INFO", "replication"))
+
+                with master.client() as mc:
+                    self.assertEqual(mc.cmd("INCR", "counter"), 1)
+                    self.assertEqual(mc.cmd("INCR", "counter"), 2)
+                    self.assertEqual(mc.cmd("RPUSH", "jobs", "job1", "job2"), 2)
+                    self.assertEqual(mc.cmd("LPOP", "jobs"), "job1")
+                    self.assertEqual(mc.cmd("WAIT", "1", "1000"), 1)
+
+                deadline = time.monotonic() + 1.0
+                with replica.client() as rc:
+                    while time.monotonic() < deadline:
+                        if (
+                            rc.cmd("GET", "counter") == "2"
+                            and rc.cmd("LRANGE", "jobs", "0", "-1") == ["job2"]
+                        ):
+                            break
+                        time.sleep(0.02)
+                    self.assertEqual(rc.cmd("GET", "counter"), "2")
+                    self.assertEqual(rc.cmd("LRANGE", "jobs", "0", "-1"), ["job2"])

@@ -131,6 +131,7 @@ bool handle_string_command(const std::string &cmd,
       state.kv_store[key] = std::move(entry);
       touch_watched_key(key, state.watch_index, state.tx_states);
       response = ":1\r\n";
+      propagate_to_replicas(state.repl, args);
       should_reply = true;
       return true;
     }
@@ -227,6 +228,7 @@ bool handle_list_command(const std::string &cmd,
       std::string val = std::move(it->second.front());
       it->second.pop_front();
       touch_watched_key(args[1], state.watch_index, state.tx_states);
+      propagate_to_replicas(state.repl, args);
       if (it->second.empty()) state.list_store.erase(it);
       response = encode_bulk_string(val);
       should_reply = true;

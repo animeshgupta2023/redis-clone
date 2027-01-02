@@ -1,0 +1,11 @@
+[33mcommit 521f20723552b789ae419bcd64dfe65f48e9892d[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Animesh Gupta <animesh1cs1h@gmail.com>
+Date:   Thu Dec 31 14:32:19 2026 +0530
+
+    refractored and tests added
+
+[33mcommit 16aa4e4a259055d48402500c2b8af6cae4e1d228[m
+Author: Animesh Gupta <animesh1cs1h@gmail.com>
+Date:   Thu Dec 31 14:10:17 2026 +0530
+
+    initial commit
